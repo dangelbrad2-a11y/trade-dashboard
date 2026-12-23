@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>trade-kit · 2026-12-23 14:48</title><style>
+:root{
+  --bg:#0b0f16; --panel:#131a24; --line:#222d3d; --txt:#d7dce5; --mut:#7d8a9c;
+  --up:#e5484d; --dn:#22b8a6; --zone:#2ecc71; --stop:#e5484d; --t1:#f1b93b; --t2:#609cff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+     font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;padding:22px 18px 40px}
+h1{font-size:19px;margin:0 0 4px;font-weight:600}
+.sub{color:var(--mut);font-size:13px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.row1{display:flex;justify-content:space-between;align-items:flex-start}
+.name{font-size:15px;font-weight:600}
+.code{color:var(--mut);font-size:12px;letter-spacing:.5px}
+.sid{color:#5d6a7c;font-size:10.5px;margin-left:6px;border:1px solid #2a3648;
+     padding:1px 6px;border-radius:8px;letter-spacing:0}
+.badge{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid}
+.b-zone{color:#2ecc71;border-color:#2ecc71;background:rgba(46,204,113,.10)}
+.b-near{color:#f1b93b;border-color:#f1b93b;background:rgba(241,185,59,.10)}
+.b-wait{color:#7d8a9c;border-color:#3a4759;background:rgba(125,138,156,.08)}
+.b-bad{color:#e5484d;border-color:#e5484d;background:rgba(229,72,77,.10)}
+.row2{display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px}
+.px{font-size:26px;font-weight:600;letter-spacing:.5px}
+.chg{font-size:13px;margin-left:6px}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.spark{width:190px;height:46px}
+.track{position:relative;height:7px;background:#1b2432;border-radius:4px;margin:16px 0 6px}
+.band{position:absolute;top:0;bottom:0;background:rgba(46,204,113,.28);border-radius:3px}
+.tick{position:absolute;top:-3px;bottom:-3px;width:2px;border-radius:2px}
+.dot{position:absolute;top:-4px;width:15px;height:15px;margin-left:-7px;border-radius:50%;
+     background:#fff;border:3px solid var(--bg)}
+.lbl{display:flex;justify-content:space-between;color:var(--mut);font-size:11px}
+.meta{margin-top:10px;font-size:12px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap}
+.meta b{color:var(--txt);font-weight:500}
+.alerts{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.alerts h2{font-size:14px;margin:0 0 10px;font-weight:600}
+.ai{border-left:3px solid var(--zone);padding:6px 0 6px 12px;margin-bottom:8px;font-size:13px}
+.ai.veto{border-left-color:var(--stop)}
+.ai .nm{font-weight:600}
+.foot{margin-top:22px;color:#5d6a7c;font-size:11px;border-top:1px solid var(--line);padding-top:12px}
+.grp{margin:22px 0 10px;font-size:13px;color:#9aa7b8;display:flex;justify-content:space-between;
+     border-bottom:1px solid var(--line);padding-bottom:6px}
+.grp span{color:#657285;font-size:12px}
+.empty{color:var(--mut);padding:8px 0}
+.mkt{display:flex;align-items:center;gap:18px;background:var(--panel);border:1px solid var(--line);
+     border-radius:10px;padding:12px 16px;margin-bottom:14px;flex-wrap:wrap}
+.mkr{border:1px solid;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.mks{display:flex;gap:22px;flex-wrap:wrap}
+.mk{font-size:12px;line-height:1.4}
+.mkn{color:var(--mut)}
+.mkp{font-size:15px;font-weight:600}
+.mkp span{font-size:12px;font-weight:400}
+.mkd{color:#657285;font-size:11px}
+.pos{color:var(--up)} .neg{color:var(--dn)}
+.chip2{display:inline-block;border:1px solid;border-radius:14px;padding:3px 10px;font-size:12px}
+.chip2 i{font-style:normal;opacity:.6;margin-left:6px;font-size:11px}
+.calcbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#101720;border:1px solid var(--line);
+  border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:#9aa7b8}
+.calcbar input{width:120px;background:#0b0f16;border:1px solid #2a3648;color:var(--txt);
+  border-radius:6px;padding:6px 9px;font-size:14px;outline:none}
+.calcbar button{background:#1d4ed8;border:0;color:#fff;border-radius:6px;padding:7px 14px;
+  font-size:13px;cursor:pointer}
+.calcbar button:hover{background:#2563eb}
+.calcbar .hint{color:#5d6a7c;font-size:11.5px}
+.calc{margin-top:8px;padding-top:8px;border-top:1px dashed #232d3b;font-size:12px;color:#8b97a8}
+.calc b{color:var(--txt);font-size:13px}
+.calc .cap{color:var(--t1)}
+</style></head>
+<body>
+<h1>trade-kit · 每日看板</h1>
+<div class="sub">2026-12-23 14:48　监控 42 只 · 在买点区 4 · 跌破/失效 4</div>
+<div class="mkt"><div class="mkr" style="border-color:#e5484d;color:#e5484d">大盘 防守　0/4</div><div class="mks"><div class="mk"><div class="mkn">上证指数</div><div class="mkp neg">3580 <span>-0.65%</span></div><div class="mkd">日↓ 周↓</div></div><div class="mk"><div class="mkn">深证成指</div><div class="mkp neg">10457 <span>-1.55%</span></div><div class="mkd">日↓ 周↓</div></div><div class="mk"><div class="mkn">创业板指</div><div class="mkp neg">2232 <span>-2.32%</span></div><div class="mkd">日↓ 周↓</div></div><div class="mk"><div class="mkn">科创50</div><div class="mkp neg">1246 <span>-2.67%</span></div><div class="mkd">日↓ 周↓</div></div></div></div><div class="mkt"><div class="mkr" style="border-color:#3a4759;color:#9aa7b8">板块</div><div class="mks"><span class="chip2" style="border-color:#2ecc71;color:#2ecc71">消费 强<i>13只 +10.6%</i></span><span class="chip2" style="border-color:#f1b93b;color:#f1b93b">CARBONLOGY 中<i>5只 +8.7%</i></span><span class="chip2" style="border-color:#e5484d;color:#e5484d">BUYBACK 弱<i>5只 +2.7%</i></span><span class="chip2" style="border-color:#2ecc71;color:#2ecc71">机器人·零部件 强<i>3只 +22.5%</i></span><span class="chip2" style="border-color:#e5484d;color:#e5484d">半导体材料 弱<i>3只 +13.5%</i></span><span class="chip2" style="border-color:#7d8a9c;color:#7d8a9c">芯片设计 样本少<i>2只 +10.9%</i></span><span class="chip2" style="border-color:#7d8a9c;color:#7d8a9c">机器人·本体 样本少<i>1只 -2.2%</i></span><span class="chip2" style="border-color:#7d8a9c;color:#7d8a9c">锂电 样本少<i>1只 +0.8%</i></span><span class="chip2" style="border-color:#7d8a9c;color:#7d8a9c">环保 样本少<i>1只 +7.8%</i></span><span class="chip2" style="border-color:#7d8a9c;color:#7d8a9c">ST 样本少<i>1只 +17.0%</i></span><span class="chip2" style="border-color:#7d8a9c;color:#7d8a9c">港口 样本少<i>1只 +3.2%</i></span><span class="chip2" style="border-color:#7d8a9c;color:#7d8a9c">传媒 样本少<i>1只 -1.2%</i></span><span class="chip2" style="border-color:#7d8a9c;color:#7d8a9c">光学 样本少<i>1只 +42.5%</i></span><span class="chip2" style="border-color:#7d8a9c;color:#7d8a9c">PCB 样本少<i>1只 +24.3%</i></span><span class="chip2" style="border-color:#7d8a9c;color:#7d8a9c">电力设备 样本少<i>1只 -0.4%</i></span><span class="chip2" style="border-color:#7d8a9c;color:#7d8a9c">消费电子 样本少<i>1只 +7.1%</i></span><span class="chip2" style="border-color:#7d8a9c;color:#7d8a9c">航天 样本少<i>1只 +3.3%</i></span></div></div>
+<div class="calcbar">
+  <span>账户总资金</span>
+  <input id="acct" inputmode="decimal" placeholder="100000"> 元
+  <button onclick="calcAll()">计算仓位</button>
+  <span class="hint">单笔止损 ≤2% · 单票 ≤40% · 按 100 股整手 · 按买点区中间价算</span>
+</div>
+<div class="alerts"><h2>今日信号</h2><div class="ai"><span class="nm">阳光电源 300274</span> · 触及买点区：进入买点区 64.00–67.50；还没有确认K，等收盘</div><div class="ai veto"><span class="nm">百傲化学 603360</span> · 计划被否·不推送：单日 -10.0%，大阴线需重估</div></div>
+<div class="grp">消费<span>13 只 · 平均 -1.16%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">东鹏饮料</div>
+             <div class="code">605499<span class="sid">605499-v1</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">117.86</span><span class="chg dn">-2.57%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,26.8 4.2,27.8 7.4,27.3 10.6,28.7 13.7,25.6 16.9,24.5 20.1,22.9 23.3,22.2 26.5,26.0 29.7,26.1 32.9,23.1 36.1,22.6 39.2,24.5 42.4,33.7 45.6,43.0 48.8,41.9 52.0,37.3 55.2,37.4 58.4,39.2 61.5,38.9 64.7,40.9 67.9,32.0 71.1,28.4 74.3,23.9 77.5,26.0 80.7,20.8 83.8,21.5 87.0,26.2 90.2,25.9 93.4,29.9 96.6,28.4 99.8,28.7 103.0,20.8 106.2,18.5 109.3,21.5 112.5,17.9 115.7,23.7 118.9,25.1 122.1,28.1 125.3,27.7 128.5,31.1 131.6,31.0 134.8,30.1 138.0,32.9 141.2,32.8 144.4,30.8 147.6,27.5 150.8,17.1 153.9,14.1 157.1,15.4 160.3,9.5 163.5,5.3 166.7,3.0 169.9,8.8 173.1,13.1 176.3,17.8 179.4,17.6 182.6,18.7 185.8,12.6 189.0,17.2" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:16.1%;width:7.4%"></div>
+        <div class="tick" style="left:8.1%;background:var(--stop)"></div>
+        <div class="tick" style="left:63.6%;background:var(--t1)"></div>
+        <div class="tick" style="left:92.9%;background:var(--t2)"></div>
+        <div class="dot" style="left:66.5%"></div>
+      </div>
+      <div class="lbl"><span>止损 96.98</span><span>买点 99.83–102.48</span><span>T1 116.81</span></div>
+      <div class="meta"><span>止损距离 <b>-21.5%</b></span><span>R:R <b>-0.1R</b> / <b>0.5R</b></span></div>
+      <div class="calc" data-entry="101.1550" data-stop="96.9800">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">舍得酒业</div>
+             <div class="code">600702<span class="sid">600702-v3</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">31.95</span><span class="chg dn">-2.65%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,10.0 4.2,15.0 7.4,18.2 10.6,18.9 13.7,13.7 16.9,15.6 20.1,14.2 23.3,13.9 26.5,9.5 29.7,17.0 32.9,18.8 36.1,17.3 39.2,15.9 42.4,18.1 45.6,20.6 48.8,26.8 52.0,23.7 55.2,20.9 58.4,25.2 61.5,25.9 64.7,23.1 67.9,12.8 71.1,6.6 74.3,7.1 77.5,8.6 80.7,3.1 83.8,9.6 87.0,11.1 90.2,10.7 93.4,14.6 96.6,16.5 99.8,16.7 103.0,18.1 106.2,21.0 109.3,25.6 112.5,30.7 115.7,37.7 118.9,36.9 122.1,38.2 125.3,40.4 128.5,43.0 131.6,35.6 134.8,34.7 138.0,34.1 141.2,29.2 144.4,30.9 147.6,28.9 150.8,21.4 153.9,19.8 157.1,21.3 160.3,4.2 163.5,5.6 166.7,3.0 169.9,5.1 173.1,9.9 176.3,11.1 179.4,12.7 182.6,12.9 185.8,13.1 189.0,17.9" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:15.5%;width:12.8%"></div>
+        <div class="tick" style="left:8.2%;background:var(--stop)"></div>
+        <div class="tick" style="left:51.4%;background:var(--t1)"></div>
+        <div class="tick" style="left:92.9%;background:var(--t2)"></div>
+        <div class="dot" style="left:62.5%"></div>
+      </div>
+      <div class="lbl"><span>止损 26.63</span><span>买点 27.35–28.6</span><span>T1 30.87</span></div>
+      <div class="meta"><span>止损距离 <b>-20.0%</b></span><span>R:R <b>-0.2R</b> / <b>0.6R</b></span></div>
+      <div class="calc" data-entry="27.9750" data-stop="26.6300">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">峨眉山A</div>
+             <div class="code">000888<span class="sid">000888-v1</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">18.22</span><span class="chg up">+5.56%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,41.1 4.2,41.6 7.4,42.0 10.6,42.2 13.7,42.3 16.9,42.9 20.1,42.3 23.3,42.4 26.5,41.9 29.7,42.1 32.9,42.5 36.1,42.8 39.2,42.0 42.4,42.5 45.6,42.5 48.8,43.0 52.0,42.2 55.2,41.8 58.4,37.8 61.5,40.3 64.7,39.3 67.9,39.6 71.1,37.4 74.3,37.0 77.5,37.9 80.7,37.3 83.8,38.4 87.0,37.3 90.2,37.2 93.4,35.8 96.6,37.2 99.8,38.1 103.0,37.2 106.2,37.6 109.3,37.8 112.5,39.3 115.7,39.3 118.9,36.3 122.1,35.7 125.3,35.5 128.5,35.4 131.6,35.0 134.8,34.2 138.0,34.8 141.2,34.6 144.4,36.6 147.6,37.5 150.8,35.3 153.9,34.7 157.1,30.0 160.3,24.9 163.5,19.3 166.7,16.6 169.9,12.9 173.1,19.7 176.3,22.8 179.4,17.0 182.6,10.6 185.8,7.1 189.0,3.0" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:16.2%;width:7.4%"></div>
+        <div class="tick" style="left:8.7%;background:var(--stop)"></div>
+        <div class="tick" style="left:63.5%;background:var(--t1)"></div>
+        <div class="tick" style="left:92.5%;background:var(--t2)"></div>
+        <div class="dot" style="left:100.0%"></div>
+      </div>
+      <div class="lbl"><span>止损 8.63</span><span>买点 8.85–9.07</span><span>T1 10.25</span></div>
+      <div class="meta"><span>止损距离 <b>-111.1%</b></span><span>R:R <b>-0.8R</b> / <b>-0.7R</b></span></div>
+      <div class="calc" data-entry="8.9600" data-stop="8.6300">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">锦江酒店</div>
+             <div class="code">600754<span class="sid">600754-v1</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">22.37</span><span class="chg dn">-0.84%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,37.0 4.2,39.7 7.4,40.7 10.6,40.9 13.7,39.6 16.9,43.0 20.1,39.9 23.3,39.4 26.5,40.3 29.7,39.6 32.9,41.3 36.1,41.9 39.2,40.2 42.4,40.8 45.6,40.9 48.8,42.0 52.0,41.1 55.2,37.8 58.4,39.8 61.5,41.9 64.7,42.1 67.9,35.2 71.1,22.7 74.3,20.9 77.5,19.8 80.7,16.6 83.8,16.8 87.0,19.5 90.2,19.2 93.4,22.7 96.6,23.0 99.8,20.8 103.0,20.4 106.2,16.8 109.3,17.6 112.5,17.8 115.7,21.0 118.9,19.8 122.1,20.2 125.3,18.6 128.5,20.4 131.6,19.6 134.8,17.9 138.0,19.4 141.2,17.8 144.4,16.7 147.6,15.3 150.8,11.0 153.9,9.3 157.1,10.5 160.3,4.2 163.5,3.0 166.7,3.7 169.9,4.9 173.1,9.2 176.3,10.1 179.4,9.7 182.6,9.0 185.8,9.3 189.0,10.6" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:25.8%;width:4.5%"></div>
+        <div class="tick" style="left:15.5%;background:var(--stop)"></div>
+        <div class="tick" style="left:63.8%;background:var(--t1)"></div>
+        <div class="tick" style="left:88.2%;background:var(--t2)"></div>
+        <div class="dot" style="left:100.0%"></div>
+      </div>
+      <div class="lbl"><span>止损 17.17</span><span>买点 17.51–17.66</span><span>T1 18.77</span></div>
+      <div class="meta"><span>止损距离 <b>-30.3%</b></span><span>R:R <b>-0.7R</b> / <b>-0.5R</b></span></div>
+      <div class="calc" data-entry="17.5850" data-stop="17.1700">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">宋城演艺</div>
+             <div class="code">300144<span class="sid">300144-v2</span></div></div>
+        <div class="badge b-near">接近买点区</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">5.02</span><span class="chg dn">-1.95%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,6.7 7.4,11.3 10.6,11.3 13.7,9.9 16.9,14.0 20.1,13.1 23.3,14.0 26.5,12.2 29.7,11.7 32.9,15.0 36.1,16.8 39.2,16.8 42.4,16.8 45.6,17.7 48.8,23.2 52.0,19.1 55.2,12.7 58.4,19.6 61.5,21.9 64.7,26.0 67.9,26.9 71.1,15.9 74.3,13.1 77.5,13.6 80.7,10.4 83.8,15.9 87.0,17.7 90.2,15.0 93.4,19.1 96.6,24.1 99.8,26.4 103.0,25.1 106.2,25.1 109.3,28.3 112.5,30.6 115.7,37.5 118.9,34.7 122.1,39.3 125.3,38.9 128.5,42.1 131.6,31.5 134.8,32.4 138.0,35.6 141.2,37.5 144.4,37.5 147.6,43.0 150.8,41.2 153.9,38.9 157.1,40.2 160.3,23.7 163.5,12.2 166.7,21.4 169.9,27.4 173.1,34.7 176.3,33.8 179.4,32.4 182.6,30.1 185.8,32.9 189.0,37.5" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:15.5%;width:7.3%"></div>
+        <div class="tick" style="left:9.5%;background:var(--stop)"></div>
+        <div class="tick" style="left:63.0%;background:var(--t1)"></div>
+        <div class="tick" style="left:92.0%;background:var(--t2)"></div>
+        <div class="dot" style="left:23.4%"></div>
+      </div>
+      <div class="lbl"><span>止损 4.81</span><span>买点 4.9–5.01</span><span>T1 5.62</span></div>
+      <div class="meta"><span>止损距离 <b>-4.4%</b></span><span>R:R <b>2.9R</b> / <b>5.0R</b></span></div>
+      <div class="calc" data-entry="4.9550" data-stop="4.8100">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">温氏股份</div>
+             <div class="code">300498<span class="sid">300498-v1</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">17.35</span><span class="chg up">+1.76%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,39.4 4.2,43.0 7.4,37.8 10.6,35.6 13.7,35.1 16.9,38.3 20.1,37.9 23.3,34.8 26.5,36.6 29.7,35.4 32.9,40.0 36.1,33.4 39.2,35.1 42.4,33.0 45.6,25.5 48.8,23.8 52.0,25.7 55.2,25.7 58.4,26.5 61.5,29.4 64.7,26.2 67.9,27.9 71.1,24.2 74.3,15.6 77.5,16.7 80.7,14.6 83.8,12.9 87.0,10.9 90.2,12.8 93.4,15.9 96.6,11.3 99.8,6.4 103.0,3.4 106.2,3.5 109.3,3.0 112.5,3.5 115.7,4.2 118.9,4.6 122.1,5.1 125.3,5.9 128.5,10.4 131.6,15.9 134.8,17.6 138.0,17.2 141.2,17.2 144.4,17.7 147.6,13.8 150.8,9.8 153.9,9.5 157.1,8.6 160.3,5.1 163.5,4.2 166.7,5.3 169.9,6.5 173.1,10.4 176.3,10.9 179.4,9.6 182.6,13.0 185.8,9.9 189.0,6.0" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:19.4%;width:6.5%"></div>
+        <div class="tick" style="left:10.6%;background:var(--stop)"></div>
+        <div class="tick" style="left:63.7%;background:var(--t1)"></div>
+        <div class="tick" style="left:91.3%;background:var(--t2)"></div>
+        <div class="dot" style="left:94.6%"></div>
+      </div>
+      <div class="lbl"><span>止损 14.01</span><span>买点 14.36–14.62</span><span>T1 16.12</span></div>
+      <div class="meta"><span>止损距离 <b>-23.8%</b></span><span>R:R <b>-0.4R</b> / <b>-0.0R</b></span></div>
+      <div class="calc" data-entry="14.4900" data-stop="14.0100">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">牧原股份</div>
+             <div class="code">002714<span class="sid">002714-v1</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">42.92</span><span class="chg up">+1.08%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,32.9 4.2,38.5 7.4,31.0 10.6,27.5 13.7,26.5 16.9,34.6 20.1,34.6 23.3,30.6 26.5,36.0 29.7,36.0 32.9,43.0 36.1,34.8 39.2,34.0 42.4,36.7 45.6,29.1 48.8,29.7 52.0,31.6 55.2,32.1 58.4,32.6 61.5,39.3 64.7,34.5 67.9,39.0 71.1,32.7 74.3,23.1 77.5,22.4 80.7,18.6 83.8,14.6 87.0,13.7 90.2,13.6 93.4,16.4 96.6,13.3 99.8,5.8 103.0,3.0 106.2,5.9 109.3,7.5 112.5,14.3 115.7,11.9 118.9,8.6 122.1,9.0 125.3,16.4 128.5,21.8 131.6,23.5 134.8,27.9 138.0,25.0 141.2,27.1 144.4,27.9 147.6,23.2 150.8,22.2 153.9,18.4 157.1,18.7 160.3,13.6 163.5,14.8 166.7,14.8 169.9,17.7 173.1,21.1 176.3,21.9 179.4,27.4 182.6,26.2 185.8,26.5 189.0,23.6" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:20.9%;width:6.3%"></div>
+        <div class="tick" style="left:10.9%;background:var(--stop)"></div>
+        <div class="tick" style="left:64.1%;background:var(--t1)"></div>
+        <div class="tick" style="left:91.2%;background:var(--t2)"></div>
+        <div class="dot" style="left:63.7%"></div>
+      </div>
+      <div class="lbl"><span>止损 37.45</span><span>买点 38.49–39.14</span><span>T1 42.96</span></div>
+      <div class="meta"><span>止损距离 <b>-14.6%</b></span><span>R:R <b>0.0R</b> / <b>0.5R</b></span></div>
+      <div class="calc" data-entry="38.8150" data-stop="37.4500">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">惠泉啤酒</div>
+             <div class="code">600573<span class="sid">600573-v2</span></div></div>
+        <div class="badge b-near">接近买点区</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">10.81</span><span class="chg dn">-2.35%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,41.9 4.2,43.0 7.4,41.0 10.6,40.3 13.7,38.5 16.9,31.1 20.1,24.1 23.3,19.0 26.5,12.8 29.7,5.8 32.9,3.0 36.1,5.6 39.2,9.7 42.4,16.3 45.6,7.7 48.8,16.8 52.0,14.9 55.2,14.0 58.4,21.0 61.5,24.5 64.7,23.8 67.9,23.0 71.1,16.5 74.3,13.4 77.5,18.5 80.7,12.9 83.8,13.2 87.0,16.3 90.2,16.5 93.4,20.5 96.6,18.7 99.8,17.2 103.0,19.8 106.2,22.1 109.3,29.3 112.5,30.5 115.7,38.8 118.9,37.3 122.1,41.3 125.3,40.6 128.5,39.8 131.6,36.4 134.8,34.9 138.0,36.1 141.2,34.3 144.4,34.7 147.6,35.6 150.8,31.1 153.9,29.3 157.1,34.0 160.3,29.7 163.5,25.6 166.7,22.9 169.9,27.1 173.1,31.4 176.3,31.7 179.4,31.9 182.6,31.7 185.8,31.5 189.0,34.3" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:20.8%;width:16.6%"></div>
+        <div class="tick" style="left:6.3%;background:var(--stop)"></div>
+        <div class="tick" style="left:56.8%;background:var(--t1)"></div>
+        <div class="tick" style="left:94.0%;background:var(--t2)"></div>
+        <div class="dot" style="left:42.0%"></div>
+      </div>
+      <div class="lbl"><span>止损 9.24</span><span>买点 9.88–10.61</span><span>T1 11.46</span></div>
+      <div class="meta"><span>止损距离 <b>-17.0%</b></span><span>R:R <b>0.4R</b> / <b>1.5R</b></span></div>
+      <div class="calc" data-entry="10.2450" data-stop="9.2400">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">千味央厨</div>
+             <div class="code">001215<span class="sid">001215-v2</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">27.96</span><span class="chg dn">-2.71%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,4.5 7.4,7.7 10.6,9.1 13.7,8.5 16.9,8.0 20.1,8.0 23.3,16.3 26.5,10.4 29.7,13.2 32.9,17.5 36.1,18.2 39.2,19.1 42.4,14.7 45.6,15.4 48.8,18.9 52.0,17.4 55.2,13.7 58.4,13.4 61.5,12.5 64.7,12.3 67.9,13.9 71.1,14.6 74.3,17.9 77.5,17.3 80.7,14.6 83.8,14.8 87.0,15.6 90.2,11.6 93.4,12.5 96.6,14.1 99.8,19.3 103.0,21.5 106.2,23.7 109.3,24.0 112.5,30.8 115.7,37.0 118.9,40.1 122.1,34.0 125.3,40.1 128.5,43.0 131.6,37.5 134.8,35.9 138.0,36.1 141.2,34.5 144.4,34.6 147.6,37.8 150.8,36.6 153.9,30.6 157.1,33.6 160.3,28.0 163.5,25.9 166.7,25.1 169.9,26.1 173.1,28.3 176.3,29.4 179.4,27.2 182.6,25.2 185.8,24.4 189.0,27.8" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:15.2%;width:13.3%"></div>
+        <div class="tick" style="left:6.2%;background:var(--stop)"></div>
+        <div class="tick" style="left:62.9%;background:var(--t1)"></div>
+        <div class="tick" style="left:94.1%;background:var(--t2)"></div>
+        <div class="dot" style="left:55.4%"></div>
+      </div>
+      <div class="lbl"><span>止损 22.62</span><span>买点 23.59–25.03</span><span>T1 28.77</span></div>
+      <div class="meta"><span>止损距离 <b>-23.6%</b></span><span>R:R <b>0.2R</b> / <b>0.8R</b></span></div>
+      <div class="calc" data-entry="24.3100" data-stop="22.6200">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">味知香</div>
+             <div class="code">605089<span class="sid">605089-v2</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">17.47</span><span class="chg dn">-1.91%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,22.0 4.2,19.9 7.4,16.3 10.6,16.6 13.7,17.1 16.9,14.2 20.1,12.2 23.3,12.3 26.5,11.6 29.7,13.2 32.9,13.3 36.1,14.8 39.2,14.1 42.4,10.3 45.6,9.2 48.8,6.5 52.0,3.0 55.2,14.8 58.4,22.2 61.5,23.1 64.7,26.5 67.9,28.8 71.1,22.9 74.3,26.3 77.5,28.5 80.7,27.3 83.8,29.2 87.0,30.6 90.2,29.1 93.4,28.4 96.6,28.5 99.8,29.2 103.0,31.9 106.2,33.8 109.3,35.8 112.5,37.6 115.7,40.6 118.9,41.5 122.1,41.4 125.3,41.1 128.5,43.0 131.6,39.3 134.8,38.4 138.0,40.1 141.2,38.0 144.4,37.7 147.6,40.2 150.8,40.3 153.9,36.1 157.1,38.3 160.3,34.6 163.5,32.9 166.7,31.3 169.9,33.9 173.1,36.9 176.3,36.5 179.4,36.8 182.6,35.6 185.8,35.2 189.0,36.8" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:15.0%;width:13.1%"></div>
+        <div class="tick" style="left:7.7%;background:var(--stop)"></div>
+        <div class="tick" style="left:59.8%;background:var(--t1)"></div>
+        <div class="tick" style="left:93.2%;background:var(--t2)"></div>
+        <div class="dot" style="left:40.6%"></div>
+      </div>
+      <div class="lbl"><span>止损 15.48</span><span>买点 15.92–16.71</span><span>T1 18.63</span></div>
+      <div class="meta"><span>止损距离 <b>-12.9%</b></span><span>R:R <b>0.6R</b> / <b>1.6R</b></span></div>
+      <div class="calc" data-entry="16.3150" data-stop="15.4800">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">煌上煌</div>
+             <div class="code">002695<span class="sid">002695-v2</span></div></div>
+        <div class="badge b-zone">买点区</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">7.61</span><span class="chg dn">-3.79%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,8.1 4.2,8.1 7.4,8.0 10.6,7.6 13.7,5.3 16.9,6.8 20.1,4.0 23.3,6.2 26.5,4.2 29.7,5.9 32.9,7.3 36.1,6.6 39.2,8.9 42.4,4.2 45.6,3.3 48.8,8.7 52.0,6.3 55.2,6.4 58.4,7.5 61.5,3.8 64.7,4.0 67.9,5.1 71.1,6.2 74.3,6.6 77.5,7.4 80.7,5.8 83.8,5.5 87.0,3.8 90.2,3.0 93.4,3.5 96.6,15.7 99.8,26.8 103.0,30.4 106.2,31.2 109.3,35.9 112.5,38.8 115.7,42.5 118.9,41.3 122.1,41.6 125.3,41.2 128.5,43.0 131.6,39.8 134.8,38.8 138.0,39.7 141.2,38.0 144.4,38.2 147.6,42.4 150.8,41.8 153.9,36.7 157.1,40.2 160.3,37.3 163.5,34.5 166.7,35.2 169.9,37.7 173.1,39.8 176.3,40.1 179.4,40.0 182.6,37.9 185.8,37.6 189.0,41.0" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:12.0%;width:14.3%"></div>
+        <div class="tick" style="left:4.3%;background:var(--stop)"></div>
+        <div class="tick" style="left:53.6%;background:var(--t1)"></div>
+        <div class="tick" style="left:95.3%;background:var(--t2)"></div>
+        <div class="dot" style="left:21.1%"></div>
+      </div>
+      <div class="lbl"><span>止损 6.81</span><span>买点 7.18–7.86</span><span>T1 9.16</span></div>
+      <div class="meta"><span>止损距离 <b>-11.7%</b></span><span>R:R <b>1.9R</b> / <b>4.4R</b></span></div>
+      <div class="calc" data-entry="7.5200" data-stop="6.8100">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">万辰集团</div>
+             <div class="code">300972<span class="sid">300972-v1</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">160.11</span><span class="chg dn">-2.78%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,14.0 4.2,15.7 7.4,15.4 10.6,20.8 13.7,18.9 16.9,13.6 20.1,9.8 23.3,7.6 26.5,9.7 29.7,13.7 32.9,12.8 36.1,14.8 39.2,29.2 42.4,32.4 45.6,35.0 48.8,38.3 52.0,33.2 55.2,30.2 58.4,28.1 61.5,31.9 64.7,24.5 67.9,29.9 71.1,21.8 74.3,31.5 77.5,38.0 80.7,32.9 83.8,42.9 87.0,37.6 90.2,41.4 93.4,38.4 96.6,39.7 99.8,40.0 103.0,41.6 106.2,34.8 109.3,39.2 112.5,39.7 115.7,43.0 118.9,35.2 122.1,31.8 125.3,31.8 128.5,29.8 131.6,25.8 134.8,20.8 138.0,25.1 141.2,26.4 144.4,24.6 147.6,23.9 150.8,18.3 153.9,11.9 157.1,16.9 160.3,11.4 163.5,6.5 166.7,3.0 169.9,3.5 173.1,6.3 176.3,7.7 179.4,5.1 182.6,8.6 185.8,5.4 189.0,10.3" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:13.0%;width:8.4%"></div>
+        <div class="tick" style="left:5.2%;background:var(--stop)"></div>
+        <div class="tick" style="left:63.7%;background:var(--t1)"></div>
+        <div class="tick" style="left:94.7%;background:var(--t2)"></div>
+        <div class="dot" style="left:53.2%"></div>
+      </div>
+      <div class="lbl"><span>止损 125.45</span><span>买点 131.06–137.13</span><span>T1 167.72</span></div>
+      <div class="meta"><span>止损距离 <b>-27.6%</b></span><span>R:R <b>0.2R</b> / <b>0.9R</b></span></div>
+      <div class="calc" data-entry="134.0950" data-stop="125.4500">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">中国中免</div>
+             <div class="code">601888<span class="sid">601888-v2</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">51.27</span><span class="chg dn">-1.97%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,18.4 4.2,23.4 7.4,27.9 10.6,27.0 13.7,23.5 16.9,28.6 20.1,27.3 23.3,29.1 26.5,31.4 29.7,37.2 32.9,43.0 36.1,38.7 39.2,38.4 42.4,36.8 45.6,40.6 48.8,40.6 52.0,33.2 55.2,27.8 58.4,32.0 61.5,33.3 64.7,36.5 67.9,31.2 71.1,16.3 74.3,6.9 77.5,12.1 80.7,3.0 83.8,4.7 87.0,10.3 90.2,11.5 93.4,19.0 96.6,22.9 99.8,21.1 103.0,21.0 106.2,21.1 109.3,24.5 112.5,24.5 115.7,30.5 118.9,32.9 122.1,33.3 125.3,31.4 128.5,42.8 131.6,33.7 134.8,31.2 138.0,32.6 141.2,31.4 144.4,32.4 147.6,31.5 150.8,26.2 153.9,20.4 157.1,25.3 160.3,5.0 163.5,7.5 166.7,3.3 169.9,7.7 173.1,17.0 176.3,19.4 179.4,15.2 182.6,15.8 185.8,15.0 189.0,22.0" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:17.9%;width:6.7%"></div>
+        <div class="tick" style="left:10.8%;background:var(--stop)"></div>
+        <div class="tick" style="left:63.0%;background:var(--t1)"></div>
+        <div class="tick" style="left:91.2%;background:var(--t2)"></div>
+        <div class="dot" style="left:39.8%"></div>
+      </div>
+      <div class="lbl"><span>止损 47.44</span><span>买点 48.38–49.26</span><span>T1 54.34</span></div>
+      <div class="meta"><span>止损距离 <b>-8.1%</b></span><span>R:R <b>0.8R</b> / <b>1.8R</b></span></div>
+      <div class="calc" data-entry="48.8200" data-stop="47.4400">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">CARBONLOGY<span>5 只 · 平均 -1.31%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">建龙微纳</div>
+             <div class="code">688357<span class="sid">688357-v1</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">26.46</span><span class="chg dn">-0.79%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,3.1 7.4,5.5 10.6,3.6 13.7,9.1 16.9,8.5 20.1,8.5 23.3,14.4 26.5,17.0 29.7,25.2 32.9,26.5 36.1,21.0 39.2,25.2 42.4,22.6 45.6,28.0 48.8,28.9 52.0,27.8 55.2,30.4 58.4,16.9 61.5,12.3 64.7,22.7 67.9,16.1 71.1,18.9 74.3,21.6 77.5,15.6 80.7,3.4 83.8,10.0 87.0,14.7 90.2,9.5 93.4,8.0 96.6,7.2 99.8,3.5 103.0,10.9 106.2,6.7 109.3,17.0 112.5,25.7 115.7,33.4 118.9,29.1 122.1,33.1 125.3,41.0 128.5,43.0 131.6,24.7 134.8,21.3 138.0,23.9 141.2,21.4 144.4,16.3 147.6,25.5 150.8,30.5 153.9,24.6 157.1,26.1 160.3,21.5 163.5,22.6 166.7,15.7 169.9,12.1 173.1,14.1 176.3,11.2 179.4,15.3 182.6,5.6 185.8,5.6 189.0,7.7" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:15.7%;width:10.0%"></div>
+        <div class="tick" style="left:6.7%;background:var(--stop)"></div>
+        <div class="tick" style="left:56.8%;background:var(--t1)"></div>
+        <div class="tick" style="left:93.8%;background:var(--t2)"></div>
+        <div class="dot" style="left:48.3%"></div>
+      </div>
+      <div class="lbl"><span>止损 22.3</span><span>买点 23.2–24.2</span><span>T1 27.3</span></div>
+      <div class="meta"><span>止损距离 <b>-18.7%</b></span><span>R:R <b>0.2R</b> / <b>1.1R</b></span></div>
+      <div class="calc" data-entry="23.7000" data-stop="22.3000">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">蓝晓科技</div>
+             <div class="code">300487<span class="sid">300487-v2</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">64.68</span><span class="chg up">+0.79%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,7.4 7.4,11.9 10.6,11.7 13.7,11.5 16.9,17.3 20.1,15.6 23.3,18.6 26.5,16.2 29.7,17.5 32.9,21.1 36.1,19.6 39.2,19.9 42.4,16.9 45.6,19.5 48.8,20.1 52.0,13.5 55.2,22.5 58.4,27.2 61.5,17.5 64.7,19.4 67.9,22.4 71.1,26.3 74.3,29.0 77.5,17.7 80.7,16.1 83.8,23.3 87.0,24.9 90.2,30.3 93.4,34.1 96.6,36.6 99.8,43.0 103.0,42.8 106.2,37.1 109.3,35.7 112.5,33.5 115.7,38.7 118.9,32.6 122.1,34.9 125.3,39.8 128.5,40.7 131.6,30.7 134.8,26.8 138.0,30.7 141.2,29.2 144.4,30.4 147.6,31.0 150.8,29.7 153.9,24.4 157.1,24.3 160.3,24.2 163.5,23.9 166.7,22.2 169.9,21.6 173.1,25.7 176.3,26.0 179.4,24.1 182.6,19.7 185.8,18.9 189.0,17.6" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:14.8%;width:7.9%"></div>
+        <div class="tick" style="left:6.5%;background:var(--stop)"></div>
+        <div class="tick" style="left:63.8%;background:var(--t1)"></div>
+        <div class="tick" style="left:93.9%;background:var(--t2)"></div>
+        <div class="dot" style="left:56.4%"></div>
+      </div>
+      <div class="lbl"><span>止损 52.59</span><span>买点 54.6–56.52</span><span>T1 66.49</span></div>
+      <div class="meta"><span>止损距离 <b>-23.0%</b></span><span>R:R <b>0.1R</b> / <b>0.8R</b></span></div>
+      <div class="calc" data-entry="55.5600" data-stop="52.5900">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">阳光电源</div>
+             <div class="code">300274<span class="sid">300274-v2</span></div></div>
+        <div class="badge b-zone">买点区</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">65.39</span><span class="chg dn">-0.77%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,7.9 7.4,13.7 10.6,10.5 13.7,11.1 16.9,14.8 20.1,14.4 23.3,11.3 26.5,15.9 29.7,19.2 32.9,22.9 36.1,21.5 39.2,20.0 42.4,23.0 45.6,30.0 48.8,33.3 52.0,30.2 55.2,33.8 58.4,37.5 61.5,37.5 64.7,39.4 67.9,43.0 71.1,31.4 74.3,23.6 77.5,13.5 80.7,6.1 83.8,12.0 87.0,19.7 90.2,16.4 93.4,15.5 96.6,18.9 99.8,20.3 103.0,23.5 106.2,26.9 109.3,26.8 112.5,31.6 115.7,33.5 118.9,33.8 122.1,27.5 125.3,33.3 128.5,33.0 131.6,20.8 134.8,19.8 138.0,24.9 141.2,26.3 144.4,28.0 147.6,35.2 150.8,40.0 153.9,39.6 157.1,41.3 160.3,38.9 163.5,41.2 166.7,37.7 169.9,39.0 173.1,39.1 176.3,40.4 179.4,41.3 182.6,38.8 185.8,41.9 189.0,42.8" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:13.0%;width:10.5%"></div>
+        <div class="tick" style="left:5.5%;background:var(--stop)"></div>
+        <div class="tick" style="left:46.1%;background:var(--t1)"></div>
+        <div class="tick" style="left:94.5%;background:var(--t2)"></div>
+        <div class="dot" style="left:17.1%"></div>
+      </div>
+      <div class="lbl"><span>止损 61.5</span><span>买点 64–67.5</span><span>T1 75.09</span></div>
+      <div class="meta"><span>止损距离 <b>-6.3%</b></span><span>R:R <b>2.5R</b> / <b>6.7R</b></span><span>周线 EMA26 <b>89.23</b>（未站上）</span></div>
+      <div class="calc" data-entry="65.7500" data-stop="61.5000">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">双良节能</div>
+             <div class="code">600481<span class="sid">600481-v2</span></div></div>
+        <div class="badge b-bad">跌破买点区</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">3.00</span><span class="chg dn">-3.54%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,5.2 4.2,7.7 7.4,11.3 10.6,10.2 13.7,5.9 16.9,8.0 20.1,5.5 23.3,6.2 26.5,6.2 29.7,9.5 32.9,13.8 36.1,12.7 39.2,12.7 42.4,14.5 45.6,14.9 48.8,17.1 52.0,14.2 55.2,13.5 58.4,17.4 61.5,16.0 64.7,17.4 67.9,21.4 71.1,22.5 74.3,21.7 77.5,16.3 80.7,3.0 83.8,9.8 87.0,9.8 90.2,6.6 93.4,8.8 96.6,10.6 99.8,19.2 103.0,26.4 106.2,30.0 109.3,30.4 112.5,34.0 115.7,38.7 118.9,36.9 122.1,38.7 125.3,41.6 128.5,41.9 131.6,37.2 134.8,30.0 138.0,35.1 141.2,30.7 144.4,31.8 147.6,38.0 150.8,39.4 153.9,35.8 157.1,38.0 160.3,36.9 163.5,38.0 166.7,36.9 169.9,38.3 173.1,35.4 176.3,38.7 179.4,40.5 182.6,36.9 185.8,39.0 189.0,43.0" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:13.7%;width:13.9%"></div>
+        <div class="tick" style="left:6.0%;background:var(--stop)"></div>
+        <div class="tick" style="left:49.8%;background:var(--t1)"></div>
+        <div class="tick" style="left:94.2%;background:var(--t2)"></div>
+        <div class="dot" style="left:13.0%"></div>
+      </div>
+      <div class="lbl"><span>止损 2.9</span><span>买点 3.01–3.21</span><span>T1 3.53</span></div>
+      <div class="meta"><span>止损距离 <b>-3.4%</b></span><span>R:R <b>5.3R</b> / <b>11.7R</b></span></div>
+      <div class="calc" data-entry="3.1100" data-stop="2.9000">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">锡装股份</div>
+             <div class="code">001332<span class="sid">001332-v2</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">20.98</span><span class="chg dn">-2.24%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,6.7 4.2,7.8 7.4,10.5 10.6,7.8 13.7,8.9 16.9,3.0 20.1,7.6 23.3,9.3 26.5,11.4 29.7,15.8 32.9,20.4 36.1,18.8 39.2,18.3 42.4,16.7 45.6,18.0 48.8,19.9 52.0,23.7 55.2,24.2 58.4,26.8 61.5,24.8 64.7,27.4 67.9,30.5 71.1,27.7 74.3,28.1 77.5,26.8 80.7,24.6 83.8,26.1 87.0,26.9 90.2,26.0 93.4,24.8 96.6,26.4 99.8,28.3 103.0,30.7 106.2,32.0 109.3,32.4 112.5,34.0 115.7,38.9 118.9,37.2 122.1,37.8 125.3,41.7 128.5,43.0 131.6,36.7 134.8,34.1 138.0,34.6 141.2,34.4 144.4,30.2 147.6,36.3 150.8,38.3 153.9,33.3 157.1,34.2 160.3,32.7 163.5,33.2 166.7,31.1 169.9,31.5 173.1,32.8 176.3,31.6 179.4,29.1 182.6,28.6 185.8,29.2 189.0,30.9" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:16.7%;width:12.7%"></div>
+        <div class="tick" style="left:7.4%;background:var(--stop)"></div>
+        <div class="tick" style="left:71.4%;background:var(--t1)"></div>
+        <div class="tick" style="left:93.3%;background:var(--t2)"></div>
+        <div class="dot" style="left:66.3%"></div>
+      </div>
+      <div class="lbl"><span>止损 16.96</span><span>买点 17.59–18.46</span><span>T1 21.33</span></div>
+      <div class="meta"><span>止损距离 <b>-23.7%</b></span><span>R:R <b>0.1R</b> / <b>0.5R</b></span></div>
+      <div class="calc" data-entry="18.0250" data-stop="16.9600">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">BUYBACK<span>5 只 · 平均 -1.56%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">京东方A</div>
+             <div class="code">000725<span class="sid">000725-v1</span></div></div>
+        <div class="badge b-bad">跌破买点区</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">4.22</span><span class="chg dn">-1.63%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,6.7 7.4,7.8 10.6,9.7 13.7,9.5 16.9,14.3 20.1,14.3 23.3,18.0 26.5,17.6 29.7,21.0 32.9,24.1 36.1,22.3 39.2,23.9 42.4,24.3 45.6,24.1 48.8,28.2 52.0,26.7 55.2,28.0 58.4,31.0 61.5,28.9 64.7,33.2 67.9,36.9 71.1,39.5 74.3,38.2 77.5,33.2 80.7,34.1 83.8,36.9 87.0,36.9 90.2,36.0 93.4,34.7 96.6,38.0 99.8,40.4 103.0,43.0 106.2,40.6 109.3,40.0 112.5,39.7 115.7,38.4 118.9,36.7 122.1,37.8 125.3,37.6 128.5,36.0 131.6,29.5 134.8,30.4 138.0,35.0 141.2,34.3 144.4,35.4 147.6,40.4 150.8,40.2 153.9,37.6 157.1,39.3 160.3,38.7 163.5,39.5 166.7,38.2 169.9,38.9 173.1,39.3 176.3,39.5 179.4,40.0 182.6,38.9 185.8,40.6 189.0,42.1" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:8.3%;width:9.1%"></div>
+        <div class="tick" style="left:4.2%;background:var(--stop)"></div>
+        <div class="tick" style="left:62.5%;background:var(--t1)"></div>
+        <div class="tick" style="left:95.4%;background:var(--t2)"></div>
+        <div class="dot" style="left:6.3%"></div>
+      </div>
+      <div class="lbl"><span>止损 4.16</span><span>买点 4.28–4.55</span><span>T1 5.88</span></div>
+      <div class="meta"><span>止损距离 <b>-1.4%</b></span><span>R:R <b>27.7R</b> / <b>43.8R</b></span></div>
+      <div class="calc" data-entry="4.4150" data-stop="4.1600">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">美的集团</div>
+             <div class="code">000333<span class="sid">000333-v1</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">94.80</span><span class="chg up">+1.17%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,36.8 4.2,36.3 7.4,38.0 10.6,38.9 13.7,43.0 16.9,38.7 20.1,36.8 23.3,34.0 26.5,35.9 29.7,33.5 32.9,30.9 36.1,31.1 39.2,26.0 42.4,29.4 45.6,33.1 48.8,29.3 52.0,28.5 55.2,28.8 58.4,30.0 61.5,27.7 64.7,23.6 67.9,19.1 71.1,23.1 74.3,19.9 77.5,22.2 80.7,21.9 83.8,18.0 87.0,17.5 90.2,20.8 93.4,23.0 96.6,22.2 99.8,15.5 103.0,9.9 106.2,8.1 109.3,7.3 112.5,3.7 115.7,4.2 118.9,6.0 122.1,5.8 125.3,6.0 128.5,5.0 131.6,9.0 134.8,8.8 138.0,9.1 141.2,11.0 144.4,14.8 147.6,6.3 150.8,4.6 153.9,8.5 157.1,8.8 160.3,8.3 163.5,6.9 166.7,5.6 169.9,3.3 173.1,8.7 176.3,9.0 179.4,7.0 182.6,10.1 185.8,5.9 189.0,3.0" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:16.9%;width:7.0%"></div>
+        <div class="tick" style="left:9.9%;background:var(--stop)"></div>
+        <div class="tick" style="left:63.1%;background:var(--t1)"></div>
+        <div class="tick" style="left:91.8%;background:var(--t2)"></div>
+        <div class="dot" style="left:85.7%"></div>
+      </div>
+      <div class="lbl"><span>止损 77.05</span><span>买点 78.69–80.32</span><span>T1 89.5</span></div>
+      <div class="meta"><span>止损距离 <b>-23.0%</b></span><span>R:R <b>-0.3R</b> / <b>0.1R</b></span></div>
+      <div class="calc" data-entry="79.5050" data-stop="77.0500">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">百傲化学</div>
+             <div class="code">603360<span class="sid">603360-v2</span></div></div>
+        <div class="badge b-bad">计划被否</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">11.82</span><span class="chg dn">-9.98%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,4.2 4.2,5.5 7.4,8.1 10.6,12.6 13.7,11.2 16.9,10.6 20.1,11.2 23.3,12.9 26.5,11.7 29.7,12.3 32.9,9.6 36.1,15.7 39.2,17.8 42.4,19.3 45.6,19.3 48.8,24.6 52.0,29.6 55.2,26.8 58.4,28.2 61.5,31.0 64.7,25.2 67.9,29.2 71.1,29.6 74.3,29.3 77.5,31.6 80.7,28.0 83.8,26.1 87.0,29.4 90.2,30.3 93.4,27.4 96.6,26.1 99.8,28.4 103.0,32.0 106.2,36.2 109.3,35.4 112.5,34.7 115.7,36.9 118.9,43.0 122.1,41.4 125.3,33.8 128.5,25.4 131.6,19.4 134.8,13.7 138.0,12.7 141.2,18.0 144.4,14.4 147.6,17.6 150.8,27.6 153.9,35.8 157.1,27.5 160.3,18.5 163.5,8.6 166.7,12.9 169.9,14.9 173.1,17.4 176.3,16.0 179.4,22.9 182.6,13.4 185.8,3.0 189.0,14.4" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:22.7%;width:18.9%"></div>
+        <div class="tick" style="left:8.6%;background:var(--stop)"></div>
+        <div class="tick" style="left:47.7%;background:var(--t1)"></div>
+        <div class="tick" style="left:92.6%;background:var(--t2)"></div>
+        <div class="dot" style="left:99.3%"></div>
+      </div>
+      <div class="lbl"><span>止损 8.99</span><span>买点 9.43–10.02</span><span>T1 10.21</span></div>
+      <div class="meta"><span>止损距离 <b>-31.5%</b></span><span>R:R <b>-0.6R</b> / <b>-0.1R</b></span><span>周线 EMA26 <b>13.26</b>（未站上）</span></div>
+      <div class="calc" data-entry="9.7250" data-stop="8.9900">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">诺瓦星云</div>
+             <div class="code">301589<span class="sid">301589-v1</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">157.34</span><span class="chg dn">-0.48%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,11.7 4.2,17.6 7.4,22.9 10.6,20.9 13.7,21.2 16.9,28.2 20.1,28.7 23.3,32.2 26.5,33.9 29.7,35.1 32.9,40.3 36.1,43.0 39.2,31.6 42.4,17.1 45.6,20.1 48.8,21.4 52.0,3.0 55.2,12.6 58.4,24.0 61.5,23.4 64.7,29.4 67.9,33.5 71.1,21.4 74.3,28.1 77.5,17.3 80.7,17.6 83.8,23.4 87.0,20.6 90.2,19.6 93.4,21.3 96.6,28.2 99.8,25.0 103.0,28.4 106.2,23.0 109.3,25.7 112.5,29.9 115.7,36.8 118.9,27.0 122.1,26.3 125.3,38.1 128.5,33.5 131.6,11.0 134.8,8.5 138.0,16.9 141.2,14.0 144.4,11.2 147.6,15.8 150.8,15.3 153.9,7.4 157.1,12.4 160.3,13.8 163.5,17.8 166.7,17.8 169.9,16.0 173.1,19.1 176.3,15.0 179.4,19.6 182.6,15.5 185.8,19.3 189.0,20.6" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:16.8%;width:7.4%"></div>
+        <div class="tick" style="left:7.5%;background:var(--stop)"></div>
+        <div class="tick" style="left:64.1%;background:var(--t1)"></div>
+        <div class="tick" style="left:93.3%;background:var(--t2)"></div>
+        <div class="dot" style="left:43.0%"></div>
+      </div>
+      <div class="lbl"><span>止损 137.79</span><span>买点 142.93–147.03</span><span>T1 168.97</span></div>
+      <div class="meta"><span>止损距离 <b>-14.2%</b></span><span>R:R <b>0.6R</b> / <b>1.4R</b></span></div>
+      <div class="calc" data-entry="144.9800" data-stop="137.7900">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">徐工机械</div>
+             <div class="code">000425<span class="sid">000425-v2</span></div></div>
+        <div class="badge b-near">接近买点区</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">6.60</span><span class="chg up">+3.12%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,7.4 4.2,9.3 7.4,12.7 10.6,13.0 13.7,8.3 16.9,8.9 20.1,9.9 23.3,3.0 26.5,4.2 29.7,6.1 32.9,13.6 36.1,17.4 39.2,8.9 42.4,7.7 45.6,12.7 48.8,15.8 52.0,8.9 55.2,9.6 58.4,11.1 61.5,13.6 64.7,9.9 67.9,23.6 71.1,16.8 74.3,9.3 77.5,8.9 80.7,4.9 83.8,8.0 87.0,15.2 90.2,15.8 93.4,18.9 96.6,27.7 99.8,30.2 103.0,30.2 106.2,28.0 109.3,28.3 112.5,28.3 115.7,32.1 118.9,31.4 122.1,32.1 125.3,36.7 128.5,33.6 131.6,26.7 134.8,24.2 138.0,28.3 141.2,38.3 144.4,38.9 147.6,43.0 150.8,41.4 153.9,40.2 157.1,39.2 160.3,35.5 163.5,35.2 166.7,33.9 169.9,36.7 173.1,36.1 176.3,35.5 179.4,38.3 182.6,37.1 185.8,32.1 189.0,25.8" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:14.6%;width:7.4%"></div>
+        <div class="tick" style="left:8.5%;background:var(--stop)"></div>
+        <div class="tick" style="left:62.9%;background:var(--t1)"></div>
+        <div class="tick" style="left:92.6%;background:var(--t2)"></div>
+        <div class="dot" style="left:30.4%"></div>
+      </div>
+      <div class="lbl"><span>止损 6.13</span><span>买点 6.26–6.42</span><span>T1 7.3</span></div>
+      <div class="meta"><span>止损距离 <b>-7.7%</b></span><span>R:R <b>1.5R</b> / <b>2.9R</b></span><span>周线 EMA26 <b>7.36</b>（未站上）</span></div>
+      <div class="calc" data-entry="6.3400" data-stop="6.1300">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">机器人·零部件<span>3 只 · 平均 -4.35%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">万向钱潮</div>
+             <div class="code">000559<span class="sid">000559-v2</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">11.63</span><span class="chg dn">-5.29%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,24.7 4.2,25.3 7.4,27.1 10.6,28.6 13.7,27.5 16.9,31.9 20.1,30.5 23.3,34.2 26.5,35.9 29.7,39.4 32.9,43.0 36.1,40.3 39.2,36.8 42.4,31.6 45.6,33.1 48.8,31.1 52.0,21.0 55.2,9.8 58.4,16.8 61.5,5.3 64.7,6.8 67.9,10.9 71.1,8.3 74.3,14.0 77.5,11.1 80.7,6.8 83.8,11.9 87.0,8.7 90.2,5.1 93.4,3.0 96.6,9.1 99.8,12.6 103.0,16.7 106.2,27.2 109.3,29.7 112.5,33.7 115.7,40.0 118.9,30.8 122.1,29.8 125.3,38.1 128.5,41.2 131.6,32.9 134.8,23.0 138.0,26.1 141.2,25.8 144.4,28.8 147.6,34.1 150.8,36.5 153.9,32.3 157.1,32.1 160.3,31.1 163.5,30.6 166.7,26.4 169.9,15.8 173.1,17.2 176.3,14.2 179.4,20.3 182.6,14.5 185.8,14.0 189.0,20.2" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:14.8%;width:13.6%"></div>
+        <div class="tick" style="left:4.9%;background:var(--stop)"></div>
+        <div class="tick" style="left:48.5%;background:var(--t1)"></div>
+        <div class="tick" style="left:94.9%;background:var(--t2)"></div>
+        <div class="dot" style="left:56.6%"></div>
+      </div>
+      <div class="lbl"><span>止损 8.82</span><span>买点 9.36–10.1</span><span>T1 11.19</span></div>
+      <div class="meta"><span>止损距离 <b>-31.9%</b></span><span>R:R <b>-0.2R</b> / <b>0.7R</b></span></div>
+      <div class="calc" data-entry="9.7300" data-stop="8.8200">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">兆威机电</div>
+             <div class="code">003021<span class="sid">003021-v2</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">110.14</span><span class="chg dn">-4.31%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,35.4 4.2,36.0 7.4,36.7 10.6,36.6 13.7,35.8 16.9,39.0 20.1,36.6 23.3,39.1 26.5,39.6 29.7,41.1 32.9,43.0 36.1,42.4 39.2,38.0 42.4,34.1 45.6,31.7 48.8,26.2 52.0,20.1 55.2,16.8 58.4,19.5 61.5,15.9 64.7,18.5 67.9,21.0 71.1,21.5 74.3,25.4 77.5,19.2 80.7,14.9 83.8,12.6 87.0,11.3 90.2,8.9 93.4,11.6 96.6,15.1 99.8,17.1 103.0,18.7 106.2,25.5 109.3,29.9 112.5,30.9 115.7,31.0 118.9,25.3 122.1,22.4 125.3,28.5 128.5,31.8 131.6,26.2 134.8,20.2 138.0,19.5 141.2,19.7 144.4,20.3 147.6,22.1 150.8,24.1 153.9,21.3 157.1,21.2 160.3,19.6 163.5,20.4 166.7,20.8 169.9,14.1 173.1,6.8 176.3,7.5 179.4,12.7 182.6,6.7 185.8,3.0 189.0,6.6" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:14.7%;width:13.9%"></div>
+        <div class="tick" style="left:4.4%;background:var(--stop)"></div>
+        <div class="tick" style="left:40.0%;background:var(--t1)"></div>
+        <div class="tick" style="left:95.3%;background:var(--t2)"></div>
+        <div class="dot" style="left:92.4%"></div>
+      </div>
+      <div class="lbl"><span>止损 68.69</span><span>买点 73.54–80.07</span><span>T1 85.47</span></div>
+      <div class="meta"><span>止损距离 <b>-60.3%</b></span><span>R:R <b>-0.6R</b> / <b>0.0R</b></span></div>
+      <div class="calc" data-entry="76.8050" data-stop="68.6900">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">卧龙电驱</div>
+             <div class="code">600580<span class="sid">600580-v3</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">22.91</span><span class="chg dn">-3.46%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,5.0 7.4,7.8 10.6,9.4 13.7,7.1 16.9,12.7 20.1,11.5 23.3,15.3 26.5,16.1 29.7,20.6 32.9,25.5 36.1,22.6 39.2,18.3 42.4,16.1 45.6,18.0 48.8,15.4 52.0,7.2 55.2,10.2 58.4,13.2 61.5,7.0 64.7,16.6 67.9,22.8 71.1,25.5 74.3,27.6 77.5,21.6 80.7,20.5 83.8,24.2 87.0,22.0 90.2,18.3 93.4,16.1 96.6,22.3 99.8,24.8 103.0,29.2 106.2,33.8 109.3,34.6 112.5,36.8 115.7,43.0 118.9,34.3 122.1,32.9 125.3,39.7 128.5,42.0 131.6,34.4 134.8,25.3 138.0,28.7 141.2,26.1 144.4,27.4 147.6,32.2 150.8,36.2 153.9,31.6 157.1,28.1 160.3,27.3 163.5,22.7 166.7,24.4 169.9,24.2 173.1,20.7 176.3,22.1 179.4,25.3 182.6,21.1 185.8,21.3 189.0,25.7" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:18.4%;width:12.4%"></div>
+        <div class="tick" style="left:7.3%;background:var(--stop)"></div>
+        <div class="tick" style="left:59.7%;background:var(--t1)"></div>
+        <div class="tick" style="left:93.4%;background:var(--t2)"></div>
+        <div class="dot" style="left:62.2%"></div>
+      </div>
+      <div class="lbl"><span>止损 18.71</span><span>买点 19.56–20.51</span><span>T1 22.72</span></div>
+      <div class="meta"><span>止损距离 <b>-22.4%</b></span><span>R:R <b>-0.0R</b> / <b>0.6R</b></span></div>
+      <div class="calc" data-entry="20.0350" data-stop="18.7100">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">半导体材料<span>3 只 · 平均 +0.80%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">上海新阳</div>
+             <div class="code">300236<span class="sid">300236-v3</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">73.78</span><span class="chg dn">-0.03%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,5.7 7.4,8.0 10.6,7.9 13.7,10.4 16.9,17.5 20.1,19.0 23.3,21.1 26.5,21.3 29.7,25.5 32.9,28.1 36.1,24.9 39.2,28.6 42.4,27.2 45.6,21.8 48.8,27.4 52.0,23.0 55.2,30.1 58.4,35.2 61.5,26.4 64.7,31.0 67.9,36.1 71.1,33.5 74.3,37.6 77.5,24.3 80.7,22.3 83.8,23.3 87.0,24.3 90.2,23.4 93.4,22.0 96.6,21.5 99.8,23.9 103.0,28.5 106.2,23.4 109.3,25.6 112.5,24.3 115.7,33.0 118.9,30.8 122.1,29.0 125.3,39.4 128.5,43.0 131.6,24.8 134.8,18.5 138.0,20.1 141.2,19.4 144.4,16.2 147.6,23.8 150.8,27.5 153.9,22.0 157.1,21.4 160.3,21.8 163.5,27.8 166.7,29.1 169.9,25.3 173.1,24.4 176.3,25.3 179.4,25.6 182.6,25.6 185.8,26.4 189.0,26.4" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:18.4%;width:12.6%"></div>
+        <div class="tick" style="left:6.8%;background:var(--stop)"></div>
+        <div class="tick" style="left:61.8%;background:var(--t1)"></div>
+        <div class="tick" style="left:93.7%;background:var(--t2)"></div>
+        <div class="dot" style="left:63.7%"></div>
+      </div>
+      <div class="lbl"><span>止损 58.93</span><span>买点 61.97–65.25</span><span>T1 73.27</span></div>
+      <div class="meta"><span>止损距离 <b>-25.2%</b></span><span>R:R <b>-0.0R</b> / <b>0.5R</b></span></div>
+      <div class="calc" data-entry="63.6100" data-stop="58.9300">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">争光股份</div>
+             <div class="code">301092<span class="sid">301092-v3</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">38.53</span><span class="chg dn">-2.41%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,8.2 7.4,15.6 10.6,15.0 13.7,17.4 16.9,21.1 20.1,19.5 23.3,21.4 26.5,18.2 29.7,22.3 32.9,21.1 36.1,11.5 39.2,10.5 42.4,7.0 45.6,9.7 48.8,14.0 52.0,11.2 55.2,18.8 58.4,18.1 61.5,8.2 64.7,14.8 67.9,20.8 71.1,21.4 74.3,24.7 77.5,18.1 80.7,15.8 83.8,20.3 87.0,17.7 90.2,15.9 93.4,14.0 96.6,19.3 99.8,25.4 103.0,27.9 106.2,27.4 109.3,27.0 112.5,33.7 115.7,43.0 118.9,38.5 122.1,35.7 125.3,35.8 128.5,39.4 131.6,32.1 134.8,28.8 138.0,20.6 141.2,14.6 144.4,10.9 147.6,18.2 150.8,22.5 153.9,15.4 157.1,19.9 160.3,18.9 163.5,22.1 166.7,18.9 169.9,16.5 173.1,15.9 176.3,15.7 179.4,18.7 182.6,19.3 185.8,24.1 189.0,26.9" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:16.0%;width:13.3%"></div>
+        <div class="tick" style="left:5.7%;background:var(--stop)"></div>
+        <div class="tick" style="left:63.0%;background:var(--t1)"></div>
+        <div class="tick" style="left:94.4%;background:var(--t2)"></div>
+        <div class="dot" style="left:60.9%"></div>
+      </div>
+      <div class="lbl"><span>止损 29.88</span><span>买点 31.5–33.58</span><span>T1 38.86</span></div>
+      <div class="meta"><span>止损距离 <b>-28.9%</b></span><span>R:R <b>0.0R</b> / <b>0.6R</b></span></div>
+      <div class="calc" data-entry="32.5400" data-stop="29.8800">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">南大光电</div>
+             <div class="code">300346<span class="sid">300346-v1</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">44.80</span><span class="chg up">+4.84%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,5.7 7.4,10.4 10.6,12.0 13.7,16.0 16.9,19.9 20.1,22.2 23.3,23.6 26.5,24.4 29.7,27.9 32.9,32.0 36.1,31.6 39.2,32.4 42.4,30.8 45.6,30.7 48.8,34.3 52.0,31.6 55.2,34.9 58.4,38.2 61.5,35.3 64.7,38.8 67.9,43.0 71.1,39.5 74.3,42.7 77.5,35.4 80.7,33.6 83.8,35.7 87.0,35.5 90.2,34.1 93.4,32.7 96.6,33.8 99.8,35.3 103.0,38.1 106.2,31.4 109.3,31.9 112.5,27.7 115.7,33.7 118.9,30.7 122.1,31.8 125.3,41.0 128.5,41.8 131.6,26.7 134.8,21.9 138.0,21.6 141.2,21.0 144.4,15.1 147.6,20.7 150.8,26.3 153.9,22.6 157.1,20.7 160.3,20.6 163.5,24.6 166.7,26.9 169.9,25.5 173.1,26.1 176.3,27.5 179.4,29.1 182.6,27.4 185.8,30.1 189.0,25.8" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:8.5%;width:9.3%"></div>
+        <div class="tick" style="left:3.7%;background:var(--stop)"></div>
+        <div class="tick" style="left:62.8%;background:var(--t1)"></div>
+        <div class="tick" style="left:95.7%;background:var(--t2)"></div>
+        <div class="dot" style="left:36.5%"></div>
+      </div>
+      <div class="lbl"><span>止损 35.34</span><span>买点 36.74–39.41</span><span>T1 52.4</span></div>
+      <div class="meta"><span>止损距离 <b>-26.8%</b></span><span>R:R <b>0.8R</b> / <b>1.8R</b></span></div>
+      <div class="calc" data-entry="38.0750" data-stop="35.3400">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">芯片设计<span>2 只 · 平均 -4.05%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">瑞芯微</div>
+             <div class="code">603893<span class="sid">603893-v2</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">228.88</span><span class="chg dn">-2.19%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,14.1 4.2,16.3 7.4,20.6 10.6,19.7 13.7,18.3 16.9,27.1 20.1,25.4 23.3,27.2 26.5,28.8 29.7,29.4 32.9,32.5 36.1,43.0 39.2,42.5 42.4,33.0 45.6,26.9 48.8,28.7 52.0,19.1 55.2,21.2 58.4,30.8 61.5,23.4 64.7,32.4 67.9,38.7 71.1,37.2 74.3,38.0 77.5,28.0 80.7,17.0 83.8,19.9 87.0,20.2 90.2,8.5 93.4,7.5 96.6,15.4 99.8,17.0 103.0,22.1 106.2,24.2 109.3,28.3 112.5,32.8 115.7,35.5 118.9,25.3 122.1,22.7 125.3,30.4 128.5,31.1 131.6,20.4 134.8,8.6 138.0,9.6 141.2,8.6 144.4,15.8 147.6,13.1 150.8,15.3 153.9,3.0 157.1,15.2 160.3,17.7 163.5,20.6 166.7,19.5 169.9,14.8 173.1,13.9 176.3,5.3 179.4,7.5 182.6,3.8 185.8,8.0 189.0,10.9" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:17.3%;width:13.0%"></div>
+        <div class="tick" style="left:6.1%;background:var(--stop)"></div>
+        <div class="tick" style="left:50.0%;background:var(--t1)"></div>
+        <div class="tick" style="left:94.2%;background:var(--t2)"></div>
+        <div class="dot" style="left:83.7%"></div>
+      </div>
+      <div class="lbl"><span>止损 165.76</span><span>买点 174.87–185.41</span><span>T1 201.42</span></div>
+      <div class="meta"><span>止损距离 <b>-38.1%</b></span><span>R:R <b>-0.4R</b> / <b>0.1R</b></span></div>
+      <div class="calc" data-entry="180.1400" data-stop="165.7600">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">星宸科技</div>
+             <div class="code">301536<span class="sid">301536-v2</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">82.04</span><span class="chg dn">-5.91%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,5.3 7.4,9.9 10.6,9.1 13.7,10.3 16.9,17.4 20.1,13.2 23.3,16.5 26.5,19.7 29.7,14.8 32.9,19.1 36.1,26.0 39.2,27.4 42.4,21.3 45.6,20.8 48.8,24.0 52.0,17.1 55.2,20.7 58.4,31.8 61.5,29.3 64.7,34.7 67.9,38.3 71.1,37.8 74.3,41.3 77.5,33.8 80.7,32.1 83.8,36.5 87.0,35.6 90.2,26.7 93.4,24.5 96.6,26.3 99.8,28.7 103.0,32.3 106.2,35.0 109.3,36.5 112.5,38.3 115.7,43.0 118.9,38.9 122.1,37.7 125.3,41.9 128.5,42.9 131.6,33.9 134.8,29.0 138.0,30.1 141.2,29.8 144.4,32.0 147.6,34.9 150.8,37.6 153.9,33.4 157.1,35.9 160.3,34.9 163.5,36.3 166.7,36.0 169.9,35.3 173.1,33.7 176.3,31.9 179.4,33.8 182.6,33.1 185.8,35.3 189.0,38.9" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:16.6%;width:13.3%"></div>
+        <div class="tick" style="left:5.3%;background:var(--stop)"></div>
+        <div class="tick" style="left:58.8%;background:var(--t1)"></div>
+        <div class="tick" style="left:94.7%;background:var(--t2)"></div>
+        <div class="dot" style="left:37.2%"></div>
+      </div>
+      <div class="lbl"><span>止损 69.39</span><span>买点 73.88–79.14</span><span>T1 90.59</span></div>
+      <div class="meta"><span>止损距离 <b>-18.2%</b></span><span>R:R <b>0.7R</b> / <b>1.8R</b></span></div>
+      <div class="calc" data-entry="76.5100" data-stop="69.3900">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">机器人·本体<span>1 只 · 平均 -3.87%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">宇树科技</div>
+             <div class="code">688836<span class="sid">688836-v2</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">670.97</span><span class="chg dn">-3.87%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,34.5 4.2,34.8 7.4,37.6 10.6,38.5 13.7,38.5 16.9,40.8 20.1,40.3 23.3,41.4 26.5,39.9 29.7,41.5 32.9,43.0 36.1,40.8 39.2,34.0 42.4,31.1 45.6,32.2 48.8,31.7 52.0,21.4 55.2,16.7 58.4,19.8 61.5,14.3 64.7,17.6 67.9,19.2 71.1,17.7 74.3,21.4 77.5,18.7 80.7,15.5 83.8,18.2 87.0,12.4 90.2,7.9 93.4,7.5 96.6,13.8 99.8,14.3 103.0,13.5 106.2,21.8 109.3,23.0 112.5,24.2 115.7,24.8 118.9,13.1 122.1,12.2 125.3,15.1 128.5,17.3 131.6,4.2 134.8,3.0 138.0,9.4 141.2,7.9 144.4,9.5 147.6,13.0 150.8,13.8 153.9,10.1 157.1,12.3 160.3,11.3 163.5,10.4 166.7,11.3 169.9,10.7 173.1,7.8 176.3,9.2 179.4,12.6 182.6,12.3 185.8,14.1 189.0,16.8" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:10.8%;width:6.9%"></div>
+        <div class="tick" style="left:8.6%;background:var(--stop)"></div>
+        <div class="tick" style="left:28.8%;background:var(--t1)"></div>
+        <div class="tick" style="left:92.6%;background:var(--t2)"></div>
+        <div class="dot" style="left:29.6%"></div>
+      </div>
+      <div class="lbl"><span>止损 625</span><span>买点 630–645</span><span>T1 669.38</span></div>
+      <div class="meta"><span>止损距离 <b>-7.4%</b></span><span>R:R <b>-0.0R</b> / <b>3.0R</b></span></div>
+      <div class="calc" data-entry="637.5000" data-stop="625.0000">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">锂电<span>1 只 · 平均 +1.07%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">宁德时代</div>
+             <div class="code">300750<span class="sid">300750-v3</span></div></div>
+        <div class="badge b-zone">买点区</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">209.98</span><span class="chg up">+1.07%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,6.0 7.4,6.6 10.6,8.6 13.7,6.9 16.9,8.6 20.1,4.3 23.3,4.0 26.5,7.7 29.7,11.2 32.9,11.9 36.1,12.5 39.2,16.4 42.4,19.5 45.6,31.8 48.8,34.8 52.0,28.0 55.2,27.8 58.4,29.8 61.5,31.3 64.7,31.4 67.9,29.9 71.1,27.0 74.3,23.4 77.5,22.0 80.7,17.6 83.8,21.5 87.0,23.7 90.2,23.1 93.4,24.4 96.6,27.1 99.8,28.0 103.0,26.9 106.2,27.6 109.3,26.7 112.5,29.2 115.7,31.9 118.9,32.0 122.1,32.0 125.3,39.5 128.5,41.2 131.6,36.6 134.8,35.4 138.0,34.9 141.2,37.8 144.4,38.2 147.6,40.9 150.8,40.5 153.9,42.3 157.1,43.0 160.3,42.0 163.5,40.3 166.7,39.7 169.9,40.7 173.1,40.4 176.3,40.2 179.4,40.7 182.6,39.4 185.8,39.8 189.0,38.9" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:13.8%;width:13.4%"></div>
+        <div class="tick" style="left:6.9%;background:var(--stop)"></div>
+        <div class="tick" style="left:58.2%;background:var(--t1)"></div>
+        <div class="tick" style="left:93.7%;background:var(--t2)"></div>
+        <div class="dot" style="left:21.5%"></div>
+      </div>
+      <div class="lbl"><span>止损 197.34</span><span>买点 203.36–214.92</span><span>T1 241.59</span></div>
+      <div class="meta"><span>止损距离 <b>-6.4%</b></span><span>R:R <b>2.5R</b> / <b>4.9R</b></span></div>
+      <div class="calc" data-entry="209.1400" data-stop="197.3400">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">环保<span>1 只 · 平均 -4.76%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">科净源</div>
+             <div class="code">301372<span class="sid">301372-v2</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">29.84</span><span class="chg dn">-4.76%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,5.1 7.4,7.5 10.6,7.5 13.7,6.3 16.9,8.9 20.1,15.9 23.3,16.4 26.5,5.6 29.7,7.0 32.9,16.5 36.1,17.2 39.2,7.7 42.4,6.2 45.6,11.0 48.8,18.0 52.0,14.0 55.2,7.2 58.4,16.0 61.5,12.9 64.7,21.6 67.9,24.7 71.1,21.8 74.3,24.9 77.5,17.9 80.7,16.8 83.8,22.8 87.0,21.2 90.2,17.0 93.4,16.3 96.6,14.5 99.8,11.7 103.0,22.8 106.2,24.1 109.3,24.7 112.5,33.8 115.7,42.9 118.9,30.4 122.1,33.6 125.3,43.0 128.5,43.0 131.6,32.0 134.8,31.7 138.0,33.5 141.2,33.1 144.4,30.6 147.6,39.0 150.8,35.5 153.9,29.6 157.1,33.5 160.3,28.9 163.5,28.7 166.7,26.3 169.9,15.6 173.1,13.8 176.3,17.4 179.4,18.3 182.6,17.6 185.8,22.6 189.0,30.9" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:19.1%;width:12.3%"></div>
+        <div class="tick" style="left:7.3%;background:var(--stop)"></div>
+        <div class="tick" style="left:61.0%;background:var(--t1)"></div>
+        <div class="tick" style="left:93.4%;background:var(--t2)"></div>
+        <div class="dot" style="left:51.5%"></div>
+      </div>
+      <div class="lbl"><span>止损 25.24</span><span>买点 26.47–27.75</span><span>T1 30.83</span></div>
+      <div class="meta"><span>止损距离 <b>-18.2%</b></span><span>R:R <b>0.2R</b> / <b>0.9R</b></span></div>
+      <div class="calc" data-entry="27.1100" data-stop="25.2400">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">ST<span>1 只 · 平均 +1.66%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">ST派瑞</div>
+             <div class="code">300831<span class="sid">300831-v3</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">11.66</span><span class="chg up">+1.66%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,4.4 7.4,9.4 10.6,9.5 13.7,11.0 16.9,11.9 20.1,13.5 23.3,14.8 26.5,15.1 29.7,18.8 32.9,23.7 36.1,22.8 39.2,23.4 42.4,22.1 45.6,23.3 48.8,26.0 52.0,23.8 55.2,25.7 58.4,28.4 61.5,26.7 64.7,23.4 67.9,26.5 71.1,26.7 74.3,24.8 77.5,21.7 80.7,19.2 83.8,15.6 87.0,17.5 90.2,17.2 93.4,17.9 96.6,21.3 99.8,25.0 103.0,26.8 106.2,27.3 109.3,28.7 112.5,31.4 115.7,38.6 118.9,36.6 122.1,39.3 125.3,43.0 128.5,41.9 131.6,34.1 134.8,31.2 138.0,31.2 141.2,30.7 144.4,30.1 147.6,34.4 150.8,35.9 153.9,32.1 157.1,33.6 160.3,31.7 163.5,29.9 166.7,28.7 169.9,27.7 173.1,28.9 176.3,27.5 179.4,28.7 182.6,27.5 185.8,28.4 189.0,26.5" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:14.9%;width:13.2%"></div>
+        <div class="tick" style="left:7.1%;background:var(--stop)"></div>
+        <div class="tick" style="left:54.2%;background:var(--t1)"></div>
+        <div class="tick" style="left:93.6%;background:var(--t2)"></div>
+        <div class="dot" style="left:56.7%"></div>
+      </div>
+      <div class="lbl"><span>止损 9.63</span><span>买点 9.95–10.49</span><span>T1 11.56</span></div>
+      <div class="meta"><span>止损距离 <b>-21.1%</b></span><span>R:R <b>-0.0R</b> / <b>0.7R</b></span></div>
+      <div class="calc" data-entry="10.2200" data-stop="9.6300">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">港口<span>1 只 · 平均 +2.02%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">上港集团</div>
+             <div class="code">600018<span class="sid">600018-v1</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">6.07</span><span class="chg up">+2.02%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,41.9 4.2,43.0 7.4,41.9 10.6,39.3 13.7,38.3 16.9,33.5 20.1,35.6 23.3,34.6 26.5,33.5 29.7,28.3 32.9,34.6 36.1,35.1 39.2,34.6 42.4,36.2 45.6,34.1 48.8,37.2 52.0,40.9 55.2,35.6 58.4,34.1 61.5,36.7 64.7,34.1 67.9,17.2 71.1,20.9 74.3,22.5 77.5,23.5 80.7,26.7 83.8,23.5 87.0,19.8 90.2,20.9 93.4,24.1 96.6,25.1 99.8,20.9 103.0,15.1 106.2,13.0 109.3,8.3 112.5,9.3 115.7,9.3 118.9,8.8 122.1,9.3 125.3,12.5 128.5,11.4 131.6,11.9 134.8,14.6 138.0,13.5 141.2,11.4 144.4,14.1 147.6,8.3 150.8,5.6 153.9,5.6 157.1,10.4 160.3,11.4 163.5,11.9 166.7,10.9 169.9,7.2 173.1,11.9 176.3,12.5 179.4,7.7 182.6,11.9 185.8,9.3 189.0,3.0" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:22.7%;width:5.1%"></div>
+        <div class="tick" style="left:13.4%;background:var(--stop)"></div>
+        <div class="tick" style="left:63.3%;background:var(--t1)"></div>
+        <div class="tick" style="left:89.6%;background:var(--t2)"></div>
+        <div class="dot" style="left:81.9%"></div>
+      </div>
+      <div class="lbl"><span>止损 5.26</span><span>买点 5.37–5.43</span><span>T1 5.85</span></div>
+      <div class="meta"><span>止损距离 <b>-15.4%</b></span><span>R:R <b>-0.3R</b> / <b>0.1R</b></span><span>周线 EMA26 <b>5.54</b>（站上）</span></div>
+      <div class="calc" data-entry="5.4000" data-stop="5.2600">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">传媒<span>1 只 · 平均 -2.42%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">汤姆猫</div>
+             <div class="code">300459<span class="sid">300459-v2</span></div></div>
+        <div class="badge b-bad">跌破买点区</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">3.23</span><span class="chg dn">-2.42%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,26.2 4.2,28.9 7.4,31.2 10.6,27.1 13.7,28.9 16.9,32.5 20.1,23.5 23.3,20.7 26.5,18.5 29.7,16.6 32.9,20.3 36.1,25.3 39.2,25.7 42.4,22.5 45.6,23.0 48.8,30.7 52.0,23.0 55.2,18.0 58.4,23.5 61.5,18.5 64.7,21.6 67.9,33.0 71.1,18.0 74.3,19.4 77.5,13.5 80.7,10.3 83.8,13.9 87.0,15.7 90.2,9.8 93.4,3.0 96.6,12.5 99.8,15.7 103.0,19.4 106.2,27.1 109.3,29.8 112.5,37.1 115.7,43.0 118.9,34.4 122.1,34.4 125.3,38.5 128.5,40.3 131.6,30.7 134.8,25.3 138.0,32.1 141.2,31.6 144.4,32.5 147.6,38.5 150.8,39.8 153.9,35.3 157.1,38.9 160.3,38.0 163.5,37.1 166.7,35.7 169.9,37.5 173.1,37.5 176.3,38.5 179.4,39.4 182.6,34.8 185.8,37.1 189.0,40.7" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:18.2%;width:8.1%"></div>
+        <div class="tick" style="left:7.7%;background:var(--stop)"></div>
+        <div class="tick" style="left:36.7%;background:var(--t1)"></div>
+        <div class="tick" style="left:93.1%;background:var(--t2)"></div>
+        <div class="dot" style="left:10.9%"></div>
+      </div>
+      <div class="lbl"><span>止损 3.19</span><span>买点 3.32–3.42</span><span>T1 3.55</span></div>
+      <div class="meta"><span>止损距离 <b>-1.3%</b></span><span>R:R <b>8.0R</b> / <b>25.5R</b></span></div>
+      <div class="calc" data-entry="3.3700" data-stop="3.1900">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">光学<span>1 只 · 平均 +8.37%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">波长光电</div>
+             <div class="code">301421<span class="sid">301421-v2</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">90.21</span><span class="chg up">+8.37%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,19.7 4.2,21.4 7.4,26.1 10.6,25.7 13.7,27.6 16.9,30.3 20.1,34.0 23.3,34.7 26.5,34.8 29.7,37.4 32.9,39.8 36.1,40.8 39.2,40.8 42.4,39.1 45.6,39.5 48.8,41.3 52.0,40.3 55.2,40.1 58.4,40.1 61.5,36.8 64.7,39.9 67.9,42.3 71.1,40.5 74.3,43.0 77.5,39.0 80.7,38.2 83.8,39.9 87.0,39.0 90.2,37.1 93.4,35.5 96.6,35.3 99.8,32.0 103.0,29.7 106.2,22.1 109.3,26.0 112.5,25.0 115.7,33.5 118.9,28.2 122.1,28.0 125.3,34.4 128.5,34.4 131.6,23.9 134.8,12.3 138.0,14.2 141.2,12.3 144.4,11.7 147.6,3.0 150.8,15.5 153.9,12.5 157.1,9.3 160.3,12.1 163.5,13.3 166.7,16.7 169.9,17.6 173.1,20.0 176.3,20.8 179.4,21.6 182.6,20.6 185.8,17.7 189.0,11.9" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:10.4%;width:6.6%"></div>
+        <div class="tick" style="left:3.8%;background:var(--stop)"></div>
+        <div class="tick" style="left:48.8%;background:var(--t1)"></div>
+        <div class="tick" style="left:95.6%;background:var(--t2)"></div>
+        <div class="dot" style="left:100.0%"></div>
+      </div>
+      <div class="lbl"><span>止损 48.1</span><span>买点 50.54–53.02</span><span>T1 64.98</span></div>
+      <div class="meta"><span>止损距离 <b>-87.5%</b></span><span>R:R <b>-0.6R</b> / <b>-0.2R</b></span><span>周线 EMA26 <b>78.37</b>（站上）</span></div>
+      <div class="calc" data-entry="51.7800" data-stop="48.1000">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">PCB<span>1 只 · 平均 -2.65%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">嘉立创</div>
+             <div class="code">001232<span class="sid">001232-v2</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">194.71</span><span class="chg dn">-2.65%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,7.6 7.4,13.2 10.6,15.2 13.7,17.8 16.9,27.0 20.1,32.2 23.3,29.9 26.5,28.7 29.7,31.9 32.9,39.8 36.1,35.1 39.2,29.8 42.4,34.3 45.6,25.8 48.8,34.6 52.0,26.0 55.2,24.4 58.4,33.4 61.5,29.9 64.7,39.7 67.9,40.4 71.1,40.6 74.3,43.0 77.5,35.6 80.7,35.0 83.8,39.3 87.0,36.4 90.2,25.0 93.4,21.5 96.6,24.7 99.8,24.6 103.0,27.9 106.2,30.8 109.3,32.4 112.5,34.2 115.7,39.1 118.9,31.3 122.1,31.5 125.3,38.2 128.5,35.2 131.6,24.8 134.8,21.1 138.0,25.6 141.2,19.3 144.4,23.7 147.6,28.7 150.8,30.9 153.9,27.6 157.1,28.6 160.3,27.5 163.5,27.4 166.7,15.1 169.9,18.3 173.1,11.5 176.3,12.1 179.4,15.7 182.6,11.9 185.8,6.8 189.0,10.6" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:19.2%;width:12.2%"></div>
+        <div class="tick" style="left:7.6%;background:var(--stop)"></div>
+        <div class="tick" style="left:57.6%;background:var(--t1)"></div>
+        <div class="tick" style="left:93.2%;background:var(--t2)"></div>
+        <div class="dot" style="left:100.0%"></div>
+      </div>
+      <div class="lbl"><span>止损 137.92</span><span>买点 144.22–150.88</span><span>T1 165.14</span></div>
+      <div class="meta"><span>止损距离 <b>-41.2%</b></span><span>R:R <b>-0.5R</b> / <b>-0.2R</b></span></div>
+      <div class="calc" data-entry="147.5500" data-stop="137.9200">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">电力设备<span>1 只 · 平均 +0.55%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">特变电工</div>
+             <div class="code">600089<span class="sid">600089-v1</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">18.27</span><span class="chg up">+0.55%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,20.9 4.2,31.5 7.4,38.9 10.6,41.3 13.7,37.6 16.9,27.4 20.1,28.5 23.3,25.1 26.5,27.6 29.7,36.9 32.9,43.0 36.1,39.1 39.2,34.4 42.4,38.9 45.6,39.1 48.8,36.3 52.0,30.5 55.2,27.2 58.4,24.2 61.5,26.6 64.7,27.4 67.9,36.5 71.1,33.9 74.3,22.9 77.5,19.4 80.7,11.9 83.8,3.0 87.0,8.2 90.2,13.2 93.4,16.0 96.6,20.3 99.8,23.1 103.0,18.6 106.2,23.1 109.3,25.7 112.5,23.8 115.7,20.7 118.9,20.1 122.1,14.2 125.3,15.3 128.5,20.1 131.6,9.1 134.8,6.2 138.0,13.2 141.2,17.1 144.4,16.0 147.6,19.0 150.8,21.6 153.9,21.4 157.1,20.9 160.3,18.6 163.5,19.4 166.7,10.6 169.9,18.8 173.1,18.1 176.3,20.1 179.4,19.6 182.6,18.4 185.8,19.2 189.0,17.1" fill="none" stroke="#e5484d" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:20.2%;width:6.0%"></div>
+        <div class="tick" style="left:11.8%;background:var(--stop)"></div>
+        <div class="tick" style="left:63.4%;background:var(--t1)"></div>
+        <div class="tick" style="left:90.6%;background:var(--t2)"></div>
+        <div class="dot" style="left:42.7%"></div>
+      </div>
+      <div class="lbl"><span>止损 16.94</span><span>买点 17.3–17.56</span><span>T1 19.16</span></div>
+      <div class="meta"><span>止损距离 <b>-7.9%</b></span><span>R:R <b>0.7R</b> / <b>1.5R</b></span></div>
+      <div class="calc" data-entry="17.4300" data-stop="16.9400">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">消费电子<span>1 只 · 平均 -4.90%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">蓝思科技</div>
+             <div class="code">300433<span class="sid">300433-v1</span></div></div>
+        <div class="badge b-wait">等待回踩</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">23.85</span><span class="chg dn">-4.90%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,3.0 4.2,6.9 7.4,11.2 10.6,11.7 13.7,8.8 16.9,16.5 20.1,22.0 23.3,27.7 26.5,29.0 29.7,31.2 32.9,31.3 36.1,32.6 39.2,30.9 42.4,26.4 45.6,27.4 48.8,29.8 52.0,23.7 55.2,23.2 58.4,27.8 61.5,23.2 64.7,27.4 67.9,31.2 71.1,31.6 74.3,32.2 77.5,26.1 80.7,23.4 83.8,26.4 87.0,20.3 90.2,19.1 93.4,19.3 96.6,22.9 99.8,24.7 103.0,30.1 106.2,33.7 109.3,35.3 112.5,36.2 115.7,40.0 118.9,37.5 122.1,36.6 125.3,42.4 128.5,43.0 131.6,34.7 134.8,29.7 138.0,32.8 141.2,32.3 144.4,33.2 147.6,38.4 150.8,40.7 153.9,36.8 157.1,38.1 160.3,38.3 163.5,40.2 166.7,39.9 169.9,39.8 173.1,38.0 176.3,36.8 179.4,38.9 182.6,29.9 185.8,32.9 189.0,37.1" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:15.8%;width:13.2%"></div>
+        <div class="tick" style="left:6.3%;background:var(--stop)"></div>
+        <div class="tick" style="left:57.1%;background:var(--t1)"></div>
+        <div class="tick" style="left:94.1%;background:var(--t2)"></div>
+        <div class="dot" style="left:36.4%"></div>
+      </div>
+      <div class="lbl"><span>止损 20.85</span><span>买点 21.8–23.11</span><span>T1 25.91</span></div>
+      <div class="meta"><span>止损距离 <b>-14.4%</b></span><span>R:R <b>0.7R</b> / <b>1.9R</b></span></div>
+      <div class="calc" data-entry="22.4550" data-stop="20.8500">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div><div class="grp">航天<span>1 只 · 平均 -3.17%</span></div><div class="grid">
+    <div class="card">
+      <div class="row1">
+        <div><div class="name">中国卫星</div>
+             <div class="code">600118<span class="sid">600118-v1</span></div></div>
+        <div class="badge b-zone">买点区</div>
+      </div>
+      <div class="row2">
+        <div><span class="px">47.06</span><span class="chg dn">-3.17%</span></div>
+        <svg class="spark" viewBox="0 0 190 46" preserveAspectRatio="none"><polyline points="1.0,9.7 4.2,9.2 7.4,14.2 10.6,16.5 13.7,17.1 16.9,13.2 20.1,18.2 23.3,24.6 26.5,23.0 29.7,27.3 32.9,32.6 36.1,28.5 39.2,28.3 42.4,26.0 45.6,25.7 48.8,30.5 52.0,27.0 55.2,29.0 58.4,34.1 61.5,28.7 64.7,14.7 67.9,14.7 71.1,15.3 74.3,23.6 77.5,13.9 80.7,12.0 83.8,17.2 87.0,10.3 90.2,3.0 93.4,6.3 96.6,10.9 99.8,14.9 103.0,25.2 106.2,29.4 109.3,31.6 112.5,34.5 115.7,41.7 118.9,38.0 122.1,33.2 125.3,43.0 128.5,40.5 131.6,31.8 134.8,24.2 138.0,28.3 141.2,20.5 144.4,22.8 147.6,29.5 150.8,36.1 153.9,26.1 157.1,28.6 160.3,28.8 163.5,31.5 166.7,32.8 169.9,34.0 173.1,33.8 176.3,33.7 179.4,35.5 182.6,31.1 185.8,34.8 189.0,39.1" fill="none" stroke="#22b8a6" stroke-width="1.6"/></svg>
+      </div>
+      <div class="track">
+        <div class="band" style="left:17.0%;width:13.0%"></div>
+        <div class="tick" style="left:6.3%;background:var(--stop)"></div>
+        <div class="tick" style="left:49.8%;background:var(--t1)"></div>
+        <div class="tick" style="left:94.0%;background:var(--t2)"></div>
+        <div class="dot" style="left:26.4%"></div>
+      </div>
+      <div class="lbl"><span>止损 42.98</span><span>买点 45.14–47.78</span><span>T1 51.82</span></div>
+      <div class="meta"><span>止损距离 <b>-9.5%</b></span><span>R:R <b>1.2R</b> / <b>3.4R</b></span></div>
+      <div class="calc" data-entry="46.4600" data-stop="42.9800">
+        <span class="res">输入总资金后计算</span>
+      </div>
+    </div></div>
+
+<div class="foot">白点=现价，绿带=买点区，红/黄/蓝刻度=止损/T1/T2。数据为公开行情，仅供个人研究，不构成投资建议。</div>
+<script>
+(function(){
+  var KEY='tk_acct';
+  function nf(n){try{return n.toLocaleString('zh-CN');}catch(e){return String(n);}}
+  window.calcAll=function(){
+    var inp=document.getElementById('acct');
+    var acct=parseFloat((inp.value||'').replace(/[^0-9.]/g,''))||0;
+    try{localStorage.setItem(KEY,String(acct));}catch(e){}
+    var nodes=document.querySelectorAll('.calc');
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i], out=el.querySelector('.res');
+      var entry=parseFloat(el.getAttribute('data-entry'));
+      var stop=parseFloat(el.getAttribute('data-stop'));
+      if(!acct||!entry||!stop||entry<=stop){out.textContent='输入总资金后计算';continue;}
+      var risk=entry-stop;
+      var shares=Math.floor(acct*0.02/risk/100)*100;
+      var capped=false, maxCost=acct*0.4;
+      if(shares*entry>maxCost){shares=Math.floor(maxCost/entry/100)*100;capped=true;}
+      if(shares<100){out.textContent='资金不足，1 手都买不了';continue;}
+      var cost=shares*entry, r=shares*risk;
+      out.innerHTML='<b>'+nf(shares)+'</b> 股 · 约 '+nf(Math.round(cost))+' 元'
+        +' · 风险 '+nf(Math.round(r))+' 元（'+(r/acct*100).toFixed(2)+'%）'
+        +(capped?' <span class="cap">· 受 40% 上限限制</span>':'');
+    }
+  };
+  document.addEventListener('DOMContentLoaded',function(){
+    var inp=document.getElementById('acct');
+    var saved=null;
+    try{saved=localStorage.getItem(KEY);}catch(e){}
+    inp.value=saved||'100000';
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')calcAll();});
+    calcAll();
+  });
+})();
+</script>
+</body></html>
